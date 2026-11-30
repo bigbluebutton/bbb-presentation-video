@@ -105,7 +105,6 @@ class AddShapeEvent(TypedDict):
     presentation: str
     slide: int
     page_id: Optional[str]
-    page_key: str
     user_id: str
     data: ShapeData
 
@@ -127,7 +126,6 @@ class DeleteShapeEvent(TypedDict):
     presentation: str
     slide: int
     page_id: Optional[str]
-    page_key: str
     user_id: str
 
 
