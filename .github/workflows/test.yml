@@ -44,12 +44,19 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
+      - name: Save date for cache key
+        id: cache-date
+        outputs: cache-date
+        run: |
+          echo "cache-date=$(date -u +%GW%V)" >> "${GITHUB_OUTPUT}"
+
       - name: Cache python packages (pip)
         uses: actions/cache@v6
         with:
           path: ~/.cache/pip
-          key: pip-ubuntu-${{ matrix.ubuntu-version }}-${{ hashFiles('setup.cfg', 'requirements-dev.txt', 'constraints-*.txt') }}
+          key: pip-ubuntu-${{ matrix.ubuntu-version }}-${{ hashFiles('setup.cfg', 'requirements-dev.txt', 'constraints-*.txt') }}-${{ steps.cache-date.outputs.cache-date }}
           restore-keys: |
+            pip-ubuntu-${{ matrix.ubuntu-version }}-${{ hashFiles('setup.cfg', 'requirements-dev.txt', 'constraints-*.txt') }}-
             pip-ubuntu-${{ matrix.ubuntu-version }}-
 
       - name: Install package and dependencies
