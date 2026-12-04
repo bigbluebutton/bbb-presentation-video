@@ -1,0 +1,8 @@
+attrs == 23.2.0
+lxml == 5.2.1
+packaging == 24.0
+pycairo == 1.25.1
+pygobject == 3.48.2
+pyparsing == 3.1.1
+sortedcollections == 2.1.0
+sortedcontainers == 2.4.0
