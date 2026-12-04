@@ -8,7 +8,7 @@ import math
 from enum import Enum
 from math import cos, floor, hypot, pi, sin, sqrt, tau
 from random import Random
-from typing import Dict, List, NamedTuple, Sequence, Tuple, TypeVar, Union
+from typing import Dict, List, Sequence, Tuple, TypeVar, Union
 
 import attr
 import cairo
@@ -528,7 +528,8 @@ def rounded_rect(
     ctx.close_path()
 
 
-class BoxShadow(NamedTuple):
+@attr.s(order=False, slots=True, auto_attribs=True)
+class BoxShadow:
     """One layer of a CSS box-shadow: its offset, blur radius and black alpha."""
 
     offset_x: float
