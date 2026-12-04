@@ -4,12 +4,13 @@
 from __future__ import annotations
 
 import atexit
+import re
 from contextlib import ExitStack
 from enum import Enum
 from importlib import resources
 from math import ceil, floor
 from os import PathLike, fspath, path
-from typing import Any, Dict, Generic, Optional, TypeVar, Union
+from typing import Any, Dict, Generic, Mapping, Optional, Sequence, TypeVar, Union
 
 import attr
 import cairo
@@ -58,6 +59,11 @@ LOGO_TYPE = ImageType.PDF
 # The size of the scaled coordinate system for drawing on slides
 DRAWING_SIZE = 1200
 
+# A page id, as bbb-web generates them: a lowercase UUID v4 (PageArtifacts.PAGE_ID).
+PAGE_ID = re.compile(
+    r"[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}"
+)
+
 # The size of the scaled coordinate system for tldraw whiteboard
 # https://github.com/bigbluebutton/bigbluebutton/blob/v2.6.0-rc.4/bigbluebutton-html5/imports/api/slides/server/helpers.js
 TLDRAW_DRAWING_SIZE_2_6_0 = Size(2048, 1536)
@@ -99,6 +105,7 @@ class PresentationRenderer(Generic[CairoSomeSurface]):
     directory: str
     size: Size
     hide_logo: bool
+    page_ids: Mapping[str, Sequence[str]]
 
     presentation: Optional[str]
     presentation_slide: Dict[str, int]
@@ -116,6 +123,8 @@ class PresentationRenderer(Generic[CairoSomeSurface]):
     filename: Optional[Union[str, bytes, PathLike[Any]]]
     filetype: ImageType
     source: Optional[Union[Poppler.Document, GdkPixbuf.Pixbuf]]
+    # The pdf of the current page alone, when it has one.
+    page_document: Optional[Poppler.Document]
     page: Optional[Union[Poppler.Page, GdkPixbuf.Pixbuf]]
     page_size: Optional[Size]
     pattern: Optional[cairo.Pattern]
@@ -128,11 +137,13 @@ class PresentationRenderer(Generic[CairoSomeSurface]):
         hide_logo: bool,
         tldraw_whiteboard: bool,
         bbb_version: Version,
+        page_ids: Mapping[str, Sequence[str]],
     ):
         self.ctx = ctx
         self.directory = directory
         self.size = size
         self.hide_logo = hide_logo
+        self.page_ids = page_ids
         self.tldraw_whiteboard = tldraw_whiteboard
 
         if bbb_version >= Version("2.6.1"):
@@ -159,6 +170,7 @@ class PresentationRenderer(Generic[CairoSomeSurface]):
         self.filename = None
         self.filetype = ImageType.MISSING
         self.source = None
+        self.page_document = None
         self.page = None
         self.page_size = None
         self.pattern = None
@@ -312,6 +324,38 @@ class PresentationRenderer(Generic[CairoSomeSurface]):
         except (SystemError, MemoryError) as e:
             print(f"Poppler rendering failed: {e}")
 
+    def load_page_pdf(self) -> Optional[Poppler.Page]:
+        """Load the current page from the pdf of that page alone.
+
+        The conversion writes every page of a presentation to its own pdf, named
+        after the page id, and the pages inserted into a presentation later get
+        theirs too. They are not in the presentation's pdf, which stays the file
+        that was uploaded. Recordings from before the per-page pdfs have none,
+        and their pages are drawn from the presentation's pdf.
+        """
+        self.page_document = None
+        if self.presentation is None:
+            return None
+        page_ids = self.page_ids.get(self.presentation, ())
+        if not 0 <= self.slide < len(page_ids):
+            return None
+        page_id = page_ids[self.slide]
+        if not PAGE_ID.fullmatch(page_id):
+            return None
+        filename = f"{self.directory}/presentation/{self.presentation}/pages/page-{page_id}.pdf"
+        if not path.exists(filename):
+            return None
+        try:
+            gfile = Gio.File.new_for_path(filename)
+            self.page_document = Poppler.Document.new_from_gfile(gfile, None, None)
+        except GLib.Error as error:
+            print(f"Failed to read page pdf: {error}")
+            return None
+        if self.page_document.get_n_pages() < 1:
+            return None
+        print(f"\tPresentation: page filename: {filename}")
+        return self.page_document.get_page(0)
+
     def finalize_frame(self) -> bool:
         needs_render = False
 
@@ -365,10 +409,10 @@ class PresentationRenderer(Generic[CairoSomeSurface]):
                     self.page_size = None
             elif self.filetype is ImageType.PDF:
                 assert isinstance(self.source, Poppler.Document)
-                if 0 <= self.slide < self.source.get_n_pages():
-                    self.page = self.source.get_page(self.slide)
-                else:
-                    self.page = None
+                self.page = self.load_page_pdf()
+                if self.page is None:
+                    if 0 <= self.slide < self.source.get_n_pages():
+                        self.page = self.source.get_page(self.slide)
                 if self.page is not None:
                     self.page_size = Size(self.page.get_size())
                 else:

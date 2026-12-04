@@ -6,7 +6,7 @@ import json
 from collections import deque
 from enum import Enum
 from fractions import Fraction
-from typing import Any, Deque, List, Optional, Tuple, TypedDict, cast
+from typing import Any, Deque, Dict, List, Optional, Tuple, TypedDict, cast
 
 import attr
 from lxml import etree
@@ -72,6 +72,7 @@ def parse_cursor(event: CursorEvent, element: etree._Element) -> None:
 class WhiteboardCursorEvent(Event):
     presentation: Optional[str]
     slide: Optional[int]
+    page_id: Optional[str]
     cursor: Optional[Position]
     user_id: str
 
@@ -84,6 +85,8 @@ def parse_whiteboard_cursor(
     slide = xml_subelement_opt(element, "pageNumber")
     if slide is not None:
         event["slide"] = int(slide)
+
+    event["page_id"] = xml_subelement_opt(element, "whiteboardId")
 
     x_offset = float(xml_subelement(element, event["name"], "xOffset"))
     y_offset = float(xml_subelement(element, event["name"], "yOffset"))
@@ -159,10 +162,12 @@ def parse_pan_zoom(
 
 class SlideEvent(PerPodEvent):
     slide: int
+    page_id: Optional[str]
 
 
 def parse_slide(event: SlideEvent, element: etree._Element) -> None:
     event["slide"] = int(xml_subelement(element, event["name"], "slide"))
+    event["page_id"] = xml_subelement_opt(element, "id")
 
     pod_id = xml_subelement_opt(element, "podId")
     event["pod_id"] = pod_id if pod_id is not None else DEFAULT_PRESENTATION_POD
@@ -189,6 +194,7 @@ class ShapeEvent(Event):
     shape_status: Optional[ShapeStatus]
     presentation: Optional[str]
     slide: Optional[int]
+    page_id: Optional[str]
     user_id: Optional[str]
     points: List[Position]
     # Drawn shapes
@@ -227,6 +233,7 @@ def parse_shape(
     event["presentation"] = xml_subelement_opt(element, "presentation")
     event["shape_type"] = shape_type = xml_subelement(element, name, "type")
     event["slide"] = xml_subelement_shape_slide(element, shape_slide_off_by_one)
+    event["page_id"] = xml_subelement_opt(element, "whiteboardId")
 
     status = xml_subelement_opt(element, "status")
     if status is not None:
@@ -315,6 +322,7 @@ def parse_shape(
 class UndoEvent(Event):
     presentation: Optional[str]
     slide: Optional[int]
+    page_id: Optional[str]
     user_id: Optional[str]
     shape_id: Optional[str]
 
@@ -324,6 +332,7 @@ def parse_undo(
 ) -> None:
     event["presentation"] = xml_subelement_opt(element, "presentation")
     event["slide"] = xml_subelement_shape_slide(element, shape_slide_off_by_one)
+    event["page_id"] = xml_subelement_opt(element, "whiteboardId")
     event["user_id"] = xml_subelement_opt(element, "userId")
     event["shape_id"] = xml_subelement_opt(element, "shapeId")
     event["name"] = "undo"
@@ -332,6 +341,7 @@ def parse_undo(
 class ClearEvent(Event):
     presentation: Optional[str]
     slide: Optional[int]
+    page_id: Optional[str]
     user_id: Optional[str]
     full_clear: Optional[bool]
 
@@ -341,6 +351,7 @@ def parse_clear(
 ) -> None:
     event["presentation"] = xml_subelement_opt(element, "presentation")
     event["slide"] = xml_subelement_shape_slide(element, shape_slide_off_by_one)
+    event["page_id"] = xml_subelement_opt(element, "whiteboardId")
     event["user_id"] = xml_subelement_opt(element, "userId")
     full_clear = xml_subelement_opt(element, "fullClear")
     if full_clear is not None:
@@ -395,6 +406,80 @@ def parse_left(event: LeftEvent, element: etree._Element) -> None:
     event["name"] = "left"
 
 
+class PageNumbers:
+    """A stable number for every page of every presentation, found from its page id.
+
+    Inserting pages into a presentation renumbers every page after the insert
+    position, so the page number recorded on an event can name different pages
+    at different times. Recordings that can contain inserts also record the id
+    of the page each event acts on, and this turns that id back into a number
+    which never changes: the page's position in the converted presentation, or,
+    for an inserted page, the next number after every page known so far. The
+    renderers can then keep using the integer slide field as the name of a page,
+    the same way in old and new recordings.
+    """
+
+    page_ids: Dict[str, List[str]]
+    """The page ids of each presentation, indexed by their stable number."""
+    numbers: Dict[str, Dict[str, int]]
+    """The stable number of each page id of each presentation."""
+
+    def __init__(self) -> None:
+        self.page_ids = {}
+        self.numbers = {}
+
+    def converted(self, element: etree._Element) -> None:
+        """Number the pages of a ConversionCompletedEvent in their upload order.
+
+        The last conversion of a presentation wins. Recordings from before page
+        ids have no pageIds element, and their pages keep the recorded numbers.
+        """
+        presentation = xml_subelement_opt(element, "presentationName")
+        ids = xml_subelement_opt(element, "pageIds")
+        if not presentation or not ids:
+            return
+        self.page_ids[presentation] = ids.split(",")
+        self.numbers[presentation] = {
+            page_id: number
+            for number, page_id in enumerate(self.page_ids[presentation])
+        }
+
+    def inserted(self, element: etree._Element) -> None:
+        """Number the pages a PresentationPagesInsertedEvent added.
+
+        The event lists every page of the presentation after the insert; the
+        ones not seen before are the inserted pages.
+        """
+        presentation = xml_subelement_opt(element, "presentationName")
+        ids = xml_subelement_opt(element, "pageIds")
+        if not presentation or not ids:
+            return
+        page_ids = self.page_ids.setdefault(presentation, [])
+        numbers = self.numbers.setdefault(presentation, {})
+        for page_id in ids.split(","):
+            if page_id not in numbers:
+                numbers[page_id] = len(page_ids)
+                page_ids.append(page_id)
+
+    def renumber(self, event: Event, element: etree._Element) -> None:
+        """Set the slide of an event to the stable number of the page it names."""
+        # Only the events that act on a page have a page_id.
+        fields = cast(Dict[str, Any], event)
+        page_id = fields.get("page_id")
+        if page_id is None:
+            return
+        # GotoSlideEvent names its presentation in presentationName, the
+        # whiteboard events in presentation.
+        presentation = fields.get("presentation") or xml_subelement_opt(
+            element, "presentationName"
+        )
+        if presentation is None:
+            return
+        number = self.numbers.get(presentation, {}).get(page_id)
+        if number is not None:
+            fields["slide"] = number
+
+
 @attr.s(order=False, slots=True, auto_attribs=True)
 class EventsInfo:
     bbb_version: Version
@@ -402,6 +487,7 @@ class EventsInfo:
     length: Optional[Fraction]
     hide_logo: bool
     tldraw_whiteboard: bool
+    page_ids: Dict[str, List[str]]
 
 
 def parse_events(
@@ -411,6 +497,7 @@ def parse_events(
     last_timestamp = None
     have_record_events = False
     events: Deque[Event] = deque()
+    page_numbers = PageNumbers()
 
     root = etree.parse(f"{directory}/events.xml")
     root_e = root.getroot()
@@ -495,10 +582,17 @@ def parse_events(
                     tldraw.parse_camera_changed(
                         cast(tldraw.CameraChangedEvent, event), element
                     )
+                elif name == "ConversionCompletedEvent":
+                    # Only read for the page ids; not an event the renderers see.
+                    page_numbers.converted(element)
+                    continue
+                elif name == "PresentationPagesInsertedEvent":
+                    # Only read for the page ids; not an event the renderers see.
+                    page_numbers.inserted(element)
+                    continue
                 # Unused events
                 elif (
                     name == "CreatePresentationPodEvent"
-                    or name == "ConversionCompletedEvent"
                     or name == "GenerateSlideEvent"
                     or name == "SetPresentationDownloadable"
                 ):
@@ -548,6 +642,8 @@ def parse_events(
                 # Not interested in events from other modules
                 continue
 
+            page_numbers.renumber(event, element)
+
             events.append(event)
         except EventParsingError as e:
             print(e)
@@ -569,4 +665,5 @@ def parse_events(
         last_timestamp,
         hide_logo=metadata.get("bn-rec-hide-logo", "false") == "true",
         tldraw_whiteboard=tldraw_whiteboard,
+        page_ids=page_numbers.page_ids,
     )

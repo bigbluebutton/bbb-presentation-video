@@ -241,6 +241,7 @@ class Renderer:
             self.events.hide_logo,
             tldraw_whiteboard=self.events.tldraw_whiteboard,
             bbb_version=self.events.bbb_version,
+            page_ids=self.events.page_ids,
         )
         shapes = ShapesRenderer(self.ctx, presentation.transform)
         tldraw = TldrawRenderer(
