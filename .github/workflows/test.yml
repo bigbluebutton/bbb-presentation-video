@@ -46,7 +46,6 @@ jobs:
 
       - name: Save date for cache key
         id: cache-date
-        outputs: cache-date
         run: |
           echo "cache-date=$(date -u +%GW%V)" >> "${GITHUB_OUTPUT}"
 
