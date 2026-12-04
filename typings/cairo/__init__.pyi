@@ -859,6 +859,7 @@ class Matrix:
 
             matrix = cairo.Matrix(xx=sy, yy=sy)
         """
+
     @classmethod
     def init_rotate(cls, radians: float) -> "Matrix":
         """
@@ -868,6 +869,7 @@ class Matrix:
             orientation of cairo, positive angles rotate in a clockwise direction.
         :returns: a new *Matrix* set to a transformation that rotates by *radians*.
         """
+
     def invert(self) -> Optional["Matrix"]:
         """
         :returns: If *Matrix* has an inverse, modifies *Matrix* to be the
@@ -879,6 +881,7 @@ class Matrix:
         together (it is *degenerate*), then it has no inverse and this function
         will fail.
         """
+
     def multiply(self, matrix2: "Matrix") -> "Matrix":
         """
         :param matrix2: a second matrix
@@ -891,6 +894,7 @@ class Matrix:
 
         It is allowable for result to be identical to either *Matrix* or *matrix2*.
         """
+
     def rotate(self, radians: float) -> None:
         """
         :param radians: angle of rotation, in radians. The direction of rotation
@@ -900,6 +904,7 @@ class Matrix:
 
         Initialize *Matrix* to a transformation that rotates by *radians*.
         """
+
     def scale(self, sx: float, sy: float) -> None:
         """
         :param sx: scale factor in the X direction
@@ -910,6 +915,7 @@ class Matrix:
         *sx* and *sy*, then apply the original transformation to the
         coordinates.
         """
+
     def transform_distance(self, dx: float, dy: float) -> Tuple[float, float]:
         """
         :param dx: X component of a distance vector.
@@ -929,6 +935,7 @@ class Matrix:
         *(x1+dx1,y1+dy1)* will transform to *(x1+dx2,y1+dy2)* for all values
         of *x1* and *x2*.
         """
+
     def transform_point(self, x: float, y: float) -> Tuple[float, float]:
         """
         :param x: X position.
@@ -937,6 +944,7 @@ class Matrix:
 
         Transforms the point *(x, y)* by *Matrix*.
         """
+
     def translate(self, tx: float, ty: float) -> None:
         """
         :param tx: amount to translate in the X direction
@@ -1003,11 +1011,13 @@ class Pattern:
         :class:`cairo.Extend` attributes for details on the semantics of each
         extend strategy.
         """
+
     def get_matrix(self) -> Matrix:
         """
         :returns: a new :class:`Matrix` which stores a copy of the *Pattern's*
             transformation matrix
         """
+
     def get_filter(self) -> Filter:
         """
         :returns: the current filter used for
@@ -1017,6 +1027,7 @@ class Pattern:
 
             Used to be a method of :class:`SurfacePattern` before
         """
+
     def set_filter(self, filter: Filter) -> None:
         """
         :param filter: a filter describing the filter
@@ -1035,6 +1046,7 @@ class Pattern:
 
             Used to be a method of :class:`SurfacePattern` before
         """
+
     def set_extend(self, extend: Extend) -> None:
         """
         :param extend: an extend describing how the
@@ -1046,6 +1058,7 @@ class Pattern:
         :class:`SurfacePattern` and :attr:`cairo.Extend.PAD` for
         :class:`Gradient` Patterns.
         """
+
     def set_matrix(self, matrix: Matrix) -> None:
         """
         :param matrix: a :class:`Matrix`
@@ -1271,24 +1284,29 @@ class FontOptions:
         Allocates a new FontOptions object with all options initialized to default
         values.
         """
+
     def get_antialias(self) -> Antialias:
         """
         :returns: the antialias mode for the *FontOptions* object
         """
+
     def get_hint_style(self) -> HintStyle:
         """
         :returns: the hint style for the *FontOptions* object
         """
+
     def get_subpixel_order(self) -> SubpixelOrder:
         """
         :returns: the subpixel order for the *FontOptions* object
         """
+
     def set_antialias(self, antialias: Antialias) -> None:
         """
         :param antialias: the antialias mode
 
         This specifies the type of antialiasing to do when rendering text.
         """
+
     def set_hint_metrics(self, hint_metrics: HintMetrics) -> None:
         """
         :param hint_metrics: the hint metrics mode
@@ -1296,6 +1314,7 @@ class FontOptions:
         This controls whether metrics are quantized to integer values in device
         units.
         """
+
     def set_hint_style(self, hint_style: HintStyle) -> None:
         """
         :param hint_style: the hint style
@@ -1303,6 +1322,7 @@ class FontOptions:
         This controls whether to fit font outlines to the pixel grid, and if so,
         whether to optimize for fidelity or contrast.
         """
+
     def merge(self, other: "FontOptions") -> None:
         """
         :param FontOptions other: another :class:`FontOptions`
@@ -1314,6 +1334,7 @@ class FontOptions:
 
         .. versionadded:: 1.12.0
         """
+
     def copy(self) -> "FontOptions":
         """
         :returns: a new :class:`FontOptions`
@@ -1323,6 +1344,7 @@ class FontOptions:
 
         .. versionadded:: 1.12.0
         """
+
     def hash(self) -> int:
         """
         :returns: the hash value for the font options object
@@ -1333,6 +1355,7 @@ class FontOptions:
 
         .. versionadded:: 1.12.0
         """
+
     def equal(self, other: "FontOptions") -> bool:
         """
         :param other: another :class:`FontOptions`
@@ -1344,10 +1367,12 @@ class FontOptions:
 
         .. versionadded:: 1.12.0
         """
+
     def get_hint_metrics(self) -> HintMetrics:
         """
         :returns: the hint metrics mode for the *FontOptions* object
         """
+
     def set_subpixel_order(self, subpixel_order: SubpixelOrder) -> None:
         """
         :param subpixel_order: the subpixel order
@@ -1389,10 +1414,12 @@ class ScaledFont:
         Creates a *ScaledFont* object from a *FontFace* and matrices that describe
         the size of the font and the environment in which it will be used.
         """
+
     def extents(self) -> Tuple[float, float, float, float, float]:
         """
         Gets the metrics for a *ScaledFont*.
         """
+
     def get_ctm(self) -> Matrix:
         """
         :returns: the CTM
@@ -1404,18 +1431,21 @@ class ScaledFont:
 
         .. versionadded:: 1.12.0
         """
+
     def get_font_face(self) -> FontFace:
         """
         :returns: the :class:`FontFace` that this *ScaledFont* was created for.
 
         .. versionadded:: 1.2
         """
+
     def get_font_matrix(self) -> Matrix:
         """
         :returns: the matrix
 
         Returns the font matrix with which scaled_font was created.
         """
+
     def get_font_options(self) -> FontOptions:
         """
         :returns: font options
@@ -1424,6 +1454,7 @@ class ScaledFont:
 
         .. versionadded:: 1.12.0
         """
+
     def get_scale_matrix(self) -> Matrix:
         """
         :returns: the scale :class:`Matrix`
@@ -1434,6 +1465,7 @@ class ScaledFont:
 
         .. versionadded:: 1.8
         """
+
     def glyph_extents(self, glyphs: Sequence[Glyph]) -> TextExtents:
         """
         :param glyphs: glyphs, a sequence of :class:`Glyph`
@@ -1451,6 +1483,7 @@ class ScaledFont:
         Note that whitespace glyphs do not contribute to the size of the
         rectangle (extents.width and extents.height).
         """
+
     def text_extents(self, text: str) -> TextExtents:
         """
         :param text: text
@@ -1471,6 +1504,7 @@ class ScaledFont:
 
         .. versionadded:: 1.2
         """
+
     def text_to_glyphs(
         self, x: float, y: float, utf8: str, with_clusters: bool = True
     ) -> Union[Tuple[List[Glyph], List["TextCluster"], TextClusterFlags], List[Glyph]]:
@@ -1521,6 +1555,7 @@ class Device:
 
         .. versionadded:: 1.14
         """
+
     def flush(self) -> None:
         """
         Finish any pending operations for the device and also restore any
@@ -1533,6 +1568,7 @@ class Device:
 
         .. versionadded:: 1.14
         """
+
     def acquire(self) -> None:
         """
         :raises cairo.Error:
@@ -1561,6 +1597,7 @@ class Device:
 
         .. versionadded:: 1.14
         """
+
     def release(self) -> None:
         """
         Releases a device previously acquired using :meth:`acquire`. See that
@@ -1597,6 +1634,7 @@ class Surface:
 
         .. versionadded:: 1.6
         """
+
     def create_for_rectangle(
         self, x: float, y: float, width: float, height: float
     ) -> "Surface":
@@ -1626,6 +1664,7 @@ class Surface:
 
         .. versionadded:: 1.12.0
         """
+
     def create_similar(self, content: Content, width: int, height: int) -> "Surface":
         """
         :param content: the content for the new
@@ -1644,6 +1683,7 @@ class Surface:
         Initially the surface contents are all 0 (transparent if contents have
         transparency, black otherwise.)
         """
+
     def create_similar_image(
         self, format: Format, width: int, height: int
     ) -> "ImageSurface":
@@ -1662,6 +1702,7 @@ class Surface:
 
         .. versionadded:: 1.12.0
         """
+
     def finish(self) -> None:
         """
         This method finishes the Surface and drops all references to external
@@ -1671,6 +1712,7 @@ class Surface:
         Further drawing to the surface will not affect the surface but will
         instead trigger a `cairo.Error` exception.
         """
+
     def flush(self) -> None:
         """
         Do any pending drawing for the *Surface* and also restore any temporary
@@ -1679,6 +1721,7 @@ class Surface:
         to drawing on it directly with native APIs. If the *Surface* doesn't
         support direct access, then this function does nothing.
         """
+
     def get_content(self) -> Content:
         """
         :returns: The content type of *Surface*,
@@ -1687,6 +1730,7 @@ class Surface:
 
         .. versionadded:: 1.2
         """
+
     def get_device(self) -> Optional["Device"]:
         """
         :returns: the device or :obj:`None` if the surface does not have an
@@ -1696,6 +1740,7 @@ class Surface:
 
         .. versionadded:: 1.14.0
         """
+
     def get_device_offset(self) -> Tuple[float, float]:
         """
         :returns: (x_offset, y_offset) a tuple of float
@@ -1708,6 +1753,7 @@ class Surface:
 
         .. versionadded:: 1.2
         """
+
     def get_device_scale(self) -> Tuple[float, float]:
         """
         :returns: (x_scale,y_scale) a 2-tuple of float
@@ -1717,6 +1763,7 @@ class Surface:
 
         .. versionadded:: 1.14.0
         """
+
     def get_fallback_resolution(self) -> Tuple[float, float]:
         """
         :returns: (x_pixels_per_inch, y_pixels_per_inch) a tuple of float
@@ -1730,6 +1777,7 @@ class Surface:
 
         .. versionadded:: 1.8
         """
+
     def get_font_options(self) -> FontOptions:
         """
         :returns: a :class:`FontOptions`
@@ -1739,6 +1787,7 @@ class Surface:
         rendering on them, print surfaces to disable hinting of metrics and so
         forth. The result can then be used with :class:`ScaledFont`.
         """
+
     def get_mime_data(self, mime_type: str) -> Optional[bytes]:
         """
         :param mime_type: the MIME type of the image data
@@ -1752,6 +1801,7 @@ class Surface:
 
         .. versionadded:: 1.12.0
         """
+
     def has_show_text_glyphs(self) -> bool:
         """
         :returns: :obj:`True` if surface supports
@@ -1770,6 +1820,7 @@ class Surface:
 
         .. versionadded:: 1.12.0
         """
+
     def map_to_image(self, extents: Optional[RectangleInt]) -> "ImageSurface":
         """
         :param extents: limit the extraction to an rectangular
@@ -1793,12 +1844,14 @@ class Surface:
 
         .. versionadded:: 1.15.0
         """
+
     def mark_dirty(self) -> None:
         """
         Tells cairo that drawing has been done to *Surface* using means other
         than cairo, and that cairo should reread any cached areas. Note that you
         must call :meth:`.flush` before doing such drawing.
         """
+
     def mark_dirty_rectangle(self, x: int, y: int, width: int, height: int) -> None:
         """
         :param x: X coordinate of dirty rectangle
@@ -1813,6 +1866,7 @@ class Surface:
         Any cached clip set on the *Surface* will be reset by this function, to
         make sure that future cairo calls have the clip set that they expect.
         """
+
     def set_device_offset(self, x_offset: float, y_offset: float) -> None:
         """
         :param x_offset: the offset in the X direction, in device units
@@ -1829,6 +1883,7 @@ class Surface:
         Note that the offset affects drawing to the surface as well as using the
         surface in a source pattern.
         """
+
     def set_device_scale(self, x_scale: float, y_scale: float) -> None:
         """
         :param x_scale: a scale factor in the X direction
@@ -1844,6 +1899,7 @@ class Surface:
 
         .. versionadded:: 1.14.0
         """
+
     def set_fallback_resolution(
         self, x_pixels_per_inch: float, y_pixels_per_inch: float
     ) -> None:
@@ -1877,6 +1933,7 @@ class Surface:
 
         .. versionadded:: 1.2
         """
+
     def set_mime_data(self, mime_type: str, data: bytes) -> None:
         """
         :param mime_type: the MIME type of the image data
@@ -1903,6 +1960,7 @@ class Surface:
 
         .. versionadded:: 1.12.0
         """
+
     def show_page(self) -> None:
         """
         Emits and clears the current page for backends that support multiple
@@ -1913,6 +1971,7 @@ class Surface:
 
         .. versionadded:: 1.6
         """
+
     def supports_mime_type(self, mime_type: str) -> bool:
         """
         :param mime_type: the mime type (:ref:`constants_MIME_TYPE`)
@@ -1923,6 +1982,7 @@ class Surface:
 
         .. versionadded:: 1.12.0
         """
+
     def write_to_png(self, fobj: Union[_FileLike, _PathLike]) -> None:
         """
         :param fobj: a filename or writable file object
@@ -1934,6 +1994,7 @@ class Surface:
         Writes the contents of *Surface* to *fobj* as a PNG image. *fobj* can either be
         a filename or a file object opened in binary mode.
         """
+
     def unmap_image(self, image: "ImageSurface") -> None:
         """
         :param image: the currently mapped image
@@ -1968,6 +2029,7 @@ class ImageSurface(Surface):
         color or alpha channel belonging to format will be 0. The contents of bits
         within a pixel, but not belonging to the given format are undefined).
         """
+
     @classmethod
     def create_for_data(
         cls,
@@ -2005,6 +2067,7 @@ class ImageSurface(Surface):
         allocate the data and to create the :class:`ImageSurface`. See
         :meth:`cairo.Format.stride_for_width` for example code.
         """
+
     @classmethod
     def create_from_png(cls, fobj: Union[_PathLike, _FileLike]) -> "ImageSurface":
         """
@@ -2032,6 +2095,7 @@ class ImageSurface(Surface):
 
         .. versionadded:: 1.2
         """
+
     def get_format(self) -> Format:
         """
         :returns: the format of the *ImageSurface*.
@@ -2039,16 +2103,19 @@ class ImageSurface(Surface):
 
         .. versionadded:: 1.2
         """
+
     def get_height(self) -> int:
         """
         :returns: the height of the *ImageSurface* in pixels.
         """
+
     def get_stride(self) -> int:
         """
         :returns: the stride of the *ImageSurface* in bytes. The stride is the
             distance in bytes from the beginning of one row of the image data to
             the beginning of the next row.
         """
+
     def get_width(self) -> int:
         """
         :returns: the width of the *ImageSurface* in pixels.
@@ -2059,6 +2126,7 @@ class SurfacePattern(Pattern):
         """
         :param surface: a cairo :class:`Surface`
         """
+
     def get_surface(self) -> Surface:
         """
         :returns: the :class:`Surface` of the *SurfacePattern*.
@@ -2089,6 +2157,7 @@ class Context(Generic[_SomeSurface]):
         constructed with a backend-specific function such as :class:`ImageSurface`
         (or any other cairo backend surface create variant).
         """
+
     def append_path(self, path: Path) -> None:
         """
         :param path: :class:`Path` to be appended
@@ -2097,6 +2166,7 @@ class Context(Generic[_SomeSurface]):
         return value from one of :meth:`Context.copy_path` or
         :meth:`Context.copy_path_flat` or it may be constructed manually (in C).
         """
+
     def arc(
         self, xc: float, yc: float, radius: float, angle1: float, angle2: float
     ) -> None:
@@ -2142,6 +2212,7 @@ class Context(Generic[_SomeSurface]):
             ctx.arc(0., 0., 1., 0., 2 * math.pi)
             ctx.restore()
         """
+
     def arc_negative(
         self, xc: float, yc: float, radius: float, angle1: float, angle2: float
     ) -> None:
@@ -2161,6 +2232,7 @@ class Context(Generic[_SomeSurface]):
         See :meth:`Context.arc` for more details. This function differs only in
         the direction of the arc between the two angles.
         """
+
     def clip(self) -> None:
         """
         Establishes a new clip region by intersecting the current clip region
@@ -2182,6 +2254,7 @@ class Context(Generic[_SomeSurface]):
         pair. The only other means of increasing the size of the clip region is
         :meth:`Context.reset_clip`.
         """
+
     def clip_extents(self) -> Tuple[float, float, float, float]:
         """
         :returns: (x1, y1, x2, y2), all float
@@ -2196,6 +2269,7 @@ class Context(Generic[_SomeSurface]):
 
         .. versionadded:: 1.4
         """
+
     def clip_preserve(self) -> None:
         """
         Establishes a new clip region by intersecting the current clip region
@@ -2217,6 +2291,7 @@ class Context(Generic[_SomeSurface]):
         :meth:`Context.save`/:meth:`Context.restore` pair. The only other means
         of increasing the size of the clip region is :meth:`Context.reset_clip`.
         """
+
     def close_path(self) -> None:
         """
         Adds a line segment to the path from the current point to the beginning
@@ -2240,6 +2315,7 @@ class Context(Generic[_SomeSurface]):
         be necessary to save the "last move_to point" during processing as the
         MOVE_TO immediately after the CLOSE_PATH will provide that point.
         """
+
     def copy_clip_rectangle_list(self) -> List[Rectangle]:
         """
         :returns: the current clip region as a list of rectangles in user
@@ -2247,6 +2323,7 @@ class Context(Generic[_SomeSurface]):
 
         .. versionadded:: 1.4
         """
+
     def copy_page(self) -> None:
         """
         Emits the current page for backends that support multiple pages, but
@@ -2257,6 +2334,7 @@ class Context(Generic[_SomeSurface]):
         This is a convenience function that simply calls
         :meth:`Surface.copy_page` on *Context's* target.
         """
+
     def copy_path(self) -> Path:
         """
         :returns: :class:`Path`
@@ -2265,6 +2343,7 @@ class Context(Generic[_SomeSurface]):
         Creates a copy of the current path and returns it to the user as a
         :class:`Path`.
         """
+
     def copy_path_flat(self) -> Path:
         """
         :returns: :class:`Path`
@@ -2279,6 +2358,7 @@ class Context(Generic[_SomeSurface]):
         guaranteed to not have any elements of type CAIRO_PATH_CURVE_TO which
         will instead be replaced by a series of CAIRO_PATH_LINE_TO elements.
         """
+
     def curve_to(
         self, x1: float, y1: float, x2: float, y2: float, x3: float, y3: float
     ) -> None:
@@ -2299,6 +2379,7 @@ class Context(Generic[_SomeSurface]):
         this function will behave as if preceded by a call to
         ``ctx.move_to(x1, y1)``.
         """
+
     def device_to_user(self, x: float, y: float) -> Tuple[float, float]:
         """
         :param x: X value of coordinate
@@ -2309,6 +2390,7 @@ class Context(Generic[_SomeSurface]):
         the given point by the inverse of the current transformation matrix
         (CTM).
         """
+
     def device_to_user_distance(self, dx: float, dy: float) -> Tuple[float, float]:
         """
         :param dx: X component of a distance vector
@@ -2320,6 +2402,7 @@ class Context(Generic[_SomeSurface]):
         translation components of the inverse CTM will be ignored when
         transforming *(dx,dy)*.
         """
+
     def fill(self) -> None:
         """
         A drawing operator that fills the current path according to the current
@@ -2328,6 +2411,7 @@ class Context(Generic[_SomeSurface]):
         be cleared from the :class:`Context`. See :meth:`Context.set_fill_rule`
         and :meth:`Context.fill_preserve`.
         """
+
     def fill_extents(self) -> Tuple[float, float, float, float]:
         """
         :returns: (x1, y1, x2, y2), all float
@@ -2355,6 +2439,7 @@ class Context(Generic[_SomeSurface]):
         See :meth:`Context.fill`, :meth:`Context.set_fill_rule` and
         :meth:`Context.fill_preserve`.
         """
+
     def fill_preserve(self) -> None:
         """
         A drawing operator that fills the current path according to the current
@@ -2364,6 +2449,7 @@ class Context(Generic[_SomeSurface]):
 
         See :meth:`Context.set_fill_rule` and :meth:`Context.fill`.
         """
+
     def font_extents(self) -> Tuple[float, float, float, float, float]:
         """
         :returns: (ascent, descent, height, max_x_advance, max_y_advance),
@@ -2371,11 +2457,13 @@ class Context(Generic[_SomeSurface]):
 
         Gets the font extents for the currently selected font.
         """
+
     def get_antialias(self) -> Antialias:
         """
         :returns: the current antialias mode,
             as set by :meth:`Context.set_antialias`.
         """
+
     def get_current_point(self) -> Tuple[float, float]:
         """
         :returns: (x, y), both float
@@ -2409,6 +2497,7 @@ class Context(Generic[_SomeSurface]):
         Some functions unset the current path and as a result, current point:
         :meth:`Context.fill`, :meth:`Context.stroke`.
         """
+
     def get_dash(self) -> Tuple[List[float], float]:
         """
         :returns: (dashes, offset)
@@ -2420,6 +2509,7 @@ class Context(Generic[_SomeSurface]):
 
         .. versionadded:: 1.4
         """
+
     def get_dash_count(self) -> int:
         """
         :returns: the length of the dash array, or 0 if no dash array set.
@@ -2428,21 +2518,25 @@ class Context(Generic[_SomeSurface]):
 
         .. versionadded:: 1.4
         """
+
     def get_fill_rule(self) -> FillRule:
         """
         :returns: the current fill rule, as
             set by :meth:`Context.set_fill_rule`.
         """
+
     def get_font_face(self) -> FontFace:
         """
         :returns: the current :class:`FontFace` for the :class:`Context`.
         """
+
     def get_font_matrix(self) -> Matrix:
         """
         :returns: the current :class:`Matrix` for the :class:`Context`.
 
         See :meth:`Context.set_font_matrix`.
         """
+
     def get_font_options(self) -> FontOptions:
         """
         :returns: the current :class:`FontOptions` for the :class:`Context`.
@@ -2452,6 +2546,7 @@ class Context(Generic[_SomeSurface]):
         include any options derived from the underlying surface; they are
         literally the options passed to :meth:`Context.set_font_options`.
         """
+
     def get_group_target(self) -> Surface:
         """
         :returns: the target :class:`Surface`.
@@ -2464,16 +2559,19 @@ class Context(Generic[_SomeSurface]):
 
         .. versionadded:: 1.2
         """
+
     def get_line_cap(self) -> LineCap:
         """
         :returns: the current line cap style, as
             set by :meth:`Context.set_line_cap`.
         """
+
     def get_line_join(self) -> LineJoin:
         """
         :returns: the current line join style, as
             set by :meth:`Context.set_line_join`.
         """
+
     def get_line_width(self) -> float:
         """
         :returns: the current line width
@@ -2483,39 +2581,47 @@ class Context(Generic[_SomeSurface]):
         the CTM has changed between the calls to :meth:`Context.set_line_width`
         and :meth:`.get_line_width`.
         """
+
     def get_matrix(self) -> Matrix:
         """
         :returns: the current transformation :class:`Matrix` (CTM)
         """
+
     def get_miter_limit(self) -> float:
         """
         :returns: the current miter limit, as set by
             :meth:`Context.set_miter_limit`.
         """
+
     def get_operator(self) -> Operator:
         """
         :returns: the current compositing operator
             for a :class:`Context`.
         """
+
     def get_scaled_font(self) -> ScaledFont:
         """
         :returns: the current :class:`ScaledFont` for a :class:`Context`.
 
         .. versionadded:: 1.4
         """
+
     def get_source(self) -> Pattern:
         """
         :returns: the current source :class:`Pattern` for  a :class:`Context`.
         """
+
     def get_target(self) -> _SomeSurface:
         """
         :returns: the target :class:`Surface` for the :class:`Context`
         """
+
     def get_tolerance(self) -> float:
         """
         :returns: the current tolerance value, as set by
             :meth:`Context.set_tolerance`
         """
+
     def glyph_extents(self, glyphs: Sequence[Glyph]) -> TextExtents:
         """
         :param glyphs: glyphs, a sequence of :class:`Glyph`
@@ -2529,6 +2635,7 @@ class Context(Generic[_SomeSurface]):
         Note that whitespace glyphs do not contribute to the size of the
         rectangle (extents.width and extents.height).
         """
+
     def glyph_path(self, glyphs: Sequence[Glyph]) -> None:
         """
         :param glyphs: glyphs to show, a sequence of :class:`Glyph`
@@ -2537,6 +2644,7 @@ class Context(Generic[_SomeSurface]):
         if filled, achieves an effect similar to that of
         :meth:`Context.show_glyphs`.
         """
+
     def has_current_point(self) -> bool:
         """
         :returns: True iff a current point is defined on the current path.
@@ -2544,6 +2652,7 @@ class Context(Generic[_SomeSurface]):
 
         .. versionadded:: 1.6
         """
+
     def identity_matrix(self) -> None:
         """
         Resets the current transformation :class:`Matrix` (CTM) by setting it
@@ -2551,6 +2660,7 @@ class Context(Generic[_SomeSurface]):
         axes will be aligned and one user-space unit will transform to one
         device-space unit.
         """
+
     def in_clip(self, x: float, y: float) -> bool:
         """
         :param x: X coordinate of the point to test
@@ -2565,6 +2675,7 @@ class Context(Generic[_SomeSurface]):
 
         .. versionadded:: 1.12.0
         """
+
     def in_fill(self, x: float, y: float) -> bool:
         """
         :param x: X coordinate of the point to test
@@ -2576,6 +2687,7 @@ class Context(Generic[_SomeSurface]):
         See :meth:`Context.fill`, :meth:`Context.set_fill_rule` and
         :meth:`Context.fill_preserve`.
         """
+
     def in_stroke(self, x: float, y: float) -> bool:
         """
         :param x: X coordinate of the point to test
@@ -2590,6 +2702,7 @@ class Context(Generic[_SomeSurface]):
         :meth:`Context.set_line_join`, :meth:`Context.set_line_cap`,
         :meth:`Context.set_dash`, and :meth:`Context.stroke_preserve`.
         """
+
     def line_to(self, x: float, y: float) -> None:
         """
         :param x: the X coordinate of the end of the new line
@@ -2602,6 +2715,7 @@ class Context(Generic[_SomeSurface]):
         If there is no current point before the call to :meth:`.line_to`
         this function will behave as ``ctx.move_to(x, y)``.
         """
+
     def mask(self, pattern: Pattern) -> None:
         """
         :param pattern: a :class:`Pattern`
@@ -2610,6 +2724,7 @@ class Context(Generic[_SomeSurface]):
         channel of *pattern* as a mask. (Opaque areas of *pattern* are painted
         with the source, transparent areas are not painted.)
         """
+
     def mask_surface(self, surface: Surface, x: float = 0.0, y: float = 0.0) -> None:
         """
         :param surface: a :class:`Surface`
@@ -2620,6 +2735,7 @@ class Context(Generic[_SomeSurface]):
         channel of *surface* as a mask. (Opaque areas of *surface* are painted
         with the source, transparent areas are not painted.)
         """
+
     def move_to(self, x: float, y: float) -> None:
         """
         :param x: the X coordinate of the new position
@@ -2628,11 +2744,13 @@ class Context(Generic[_SomeSurface]):
         Begin a new sub-path. After this call the current point will be *(x,
         y)*.
         """
+
     def new_path(self) -> None:
         """
         Clears the current path. After this call there will be no path and no
         current point.
         """
+
     def new_sub_path(self) -> None:
         """
         Begin a new sub-path. Note that the existing path is not affected. After
@@ -2648,11 +2766,13 @@ class Context(Generic[_SomeSurface]):
 
         .. versionadded:: 1.6
         """
+
     def paint(self) -> None:
         """
         A drawing operator that paints the current source everywhere within the
         current clip region.
         """
+
     def paint_with_alpha(self, alpha: float) -> None:
         """
         :param alpha: alpha value, between 0 (transparent) and 1 (opaque)
@@ -2662,6 +2782,7 @@ class Context(Generic[_SomeSurface]):
         effect is similar to :meth:`Context.paint`, but the drawing is faded out
         using the alpha value.
         """
+
     def path_extents(self) -> Tuple[float, float, float, float]:
         """
         :returns: (x1, y1, x2, y2), all float
@@ -2694,6 +2815,7 @@ class Context(Generic[_SomeSurface]):
 
         .. versionadded:: 1.6
         """
+
     def pop_group(self) -> SurfacePattern:
         """
         :returns: a newly created :class:`SurfacePattern` containing the results
@@ -2710,6 +2832,7 @@ class Context(Generic[_SomeSurface]):
 
         .. versionadded:: 1.2
         """
+
     def pop_group_to_source(self) -> None:
         """
         Terminates the redirection begun by a call to :meth:`Context.push_group`
@@ -2732,6 +2855,7 @@ class Context(Generic[_SomeSurface]):
 
         .. versionadded:: 1.2
         """
+
     def push_group(self) -> None:
         """
         Temporarily redirects drawing to an intermediate surface known as a
@@ -2772,6 +2896,7 @@ class Context(Generic[_SomeSurface]):
 
         .. versionadded:: 1.2
         """
+
     def push_group_with_content(self, content: Content) -> None:
         """
         :param cairo.Content content: a content indicating the
@@ -2790,6 +2915,7 @@ class Context(Generic[_SomeSurface]):
 
         .. versionadded:: 1.2
         """
+
     def rectangle(self, x: float, y: float, width: float, height: float) -> None:
         """
         :param x: the X coordinate of the top left corner of the rectangle
@@ -2808,6 +2934,7 @@ class Context(Generic[_SomeSurface]):
             ctx.rel_line_to(-width, 0)
             ctx.close_path()
         """
+
     def rel_curve_to(
         self, dx1: float, dy1: float, dx2: float, dy2: float, dx3: float, dy3: float
     ) -> None:
@@ -2831,6 +2958,7 @@ class Context(Generic[_SomeSurface]):
         dx3, dy3)`` is logically equivalent to ``ctx.curve_to(x+dx1, y+dy1,
         x+dx2, y+dy2, x+dx3, y+dy3)``.
         """
+
     def rel_line_to(self, dx: float, dy: float) -> None:
         """
         :param dx: the X offset to the end of the new line
@@ -2845,6 +2973,7 @@ class Context(Generic[_SomeSurface]):
         Given a current point of (x, y), ``ctx.rel_line_to(dx, dy)`` is logically
         equivalent to ``ctx.line_to(x + dx, y + dy)``.
         """
+
     def rel_move_to(self, dx: float, dy: float) -> None:
         """
         :param dx: the X offset
@@ -2857,6 +2986,7 @@ class Context(Generic[_SomeSurface]):
         Given a current point of (x, y), ``ctx.rel_move_to(dx, dy)`` is logically
         equivalent to ``ctx.(x + dx, y + dy)``.
         """
+
     def reset_clip(self) -> None:
         """
         Reset the current clip region to its original, unrestricted state. That
@@ -2871,11 +3001,13 @@ class Context(Generic[_SomeSurface]):
         :meth:`.clip` as a more robust means of temporarily restricting the clip
         region.
         """
+
     def restore(self) -> None:
         """
         Restores :class:`Context` to the state saved by a preceding call to
         :meth:`.save` and removes that state from the stack of saved states.
         """
+
     def rotate(self, angle: float) -> None:
         """
         :param angle: angle (in radians) by which the user-space axes will be
@@ -2887,6 +3019,7 @@ class Context(Generic[_SomeSurface]):
         for positive angles is from the positive X axis toward the positive Y
         axis.
         """
+
     def save(self) -> None:
         """
         Makes a copy of the current state of :class:`Context` and saves it on an
@@ -2896,6 +3029,7 @@ class Context(Generic[_SomeSurface]):
         :meth:`.restore` restores the state from the matching paired
         :meth:`.save`.
         """
+
     def scale(self, sx: float, sy: float) -> None:
         """
         :param sx: scale factor for the X dimension
@@ -2905,6 +3039,7 @@ class Context(Generic[_SomeSurface]):
         user-space axes by *sx* and *sy* respectively. The scaling of the axes
         takes place after any existing transformation of user space.
         """
+
     def select_font_face(
         self,
         family: str,
@@ -2954,6 +3089,7 @@ class Context(Generic[_SomeSurface]):
         This function is equivalent to a call to :class:`ToyFontFace`
         followed by :meth:`.set_font_face`.
         """
+
     def set_antialias(self, antialias: Antialias) -> None:
         """
         :param antialias: the new antialias mode
@@ -2966,6 +3102,7 @@ class Context(Generic[_SomeSurface]):
         Note that this option does not affect text rendering, instead see
         :meth:`FontOptions.set_antialias`.
         """
+
     def set_dash(self, dashes: Sequence[float], offset: float = 0) -> None:
         """
         :param dashes: a sequence specifying alternate lengths of on and off
@@ -2996,6 +3133,7 @@ class Context(Generic[_SomeSurface]):
         alternating on and off portions of the size specified by the single
         value in *dashes*.
         """
+
     def set_fill_rule(self, fill_rule: FillRule) -> None:
         """
         :param fill_rule: a fill rule to set the
@@ -3006,6 +3144,7 @@ class Context(Generic[_SomeSurface]):
 
         The default fill rule is :attr:`cairo.FillRule.WINDING`.
         """
+
     def set_font_face(self, font_face: Optional[FontFace]) -> None:
         """
         :param font_face: a :class:`FontFace`, or None to restore to the
@@ -3014,6 +3153,7 @@ class Context(Generic[_SomeSurface]):
         Replaces the current :class:`FontFace` object in the :class:`Context`
         with *font_face*.
         """
+
     def set_font_matrix(self, matrix: Matrix) -> None:
         """
         :param matrix: a :class:`Matrix` describing a transform to be applied to
@@ -3025,6 +3165,7 @@ class Context(Generic[_SomeSurface]):
         is used (see :meth:`.set_font_size`), but a more complex font matrix can
         be used to shear the font or stretch it unequally along the two axes
         """
+
     def set_font_options(self, options: FontOptions) -> None:
         """
         :param options: :class:`FontOptions` to use
@@ -3035,6 +3176,7 @@ class Context(Generic[_SomeSurface]):
         value (like :attr:`cairo.Antialias.DEFAULT`), then the value from the
         surface is used.
         """
+
     def set_font_size(self, size: float) -> None:
         """
         :param size: the new font size, in user space units
@@ -3049,6 +3191,7 @@ class Context(Generic[_SomeSurface]):
         :meth:`.set_font_matrix` nor :meth:`.set_scaled_font`), the default font
         size is 10.0.
         """
+
     def set_line_cap(self, line_cap: LineCap) -> None:
         """
         :param line_cap: a line cap style
@@ -3061,6 +3204,7 @@ class Context(Generic[_SomeSurface]):
 
         The default line cap style is :attr:`cairo.LineCap.BUTT`.
         """
+
     def set_line_join(self, line_join: LineJoin) -> None:
         """
         :param line_join: a line join style
@@ -3073,6 +3217,7 @@ class Context(Generic[_SomeSurface]):
 
         The default line join style is :attr:`cairo.LineJoin.MITER`.
         """
+
     def set_line_width(self, width: float) -> None:
         """
         :param width: a line width
@@ -3097,6 +3242,7 @@ class Context(Generic[_SomeSurface]):
 
         The default line width value is 2.0.
         """
+
     def set_matrix(self, matrix: Matrix) -> None:
         """
         :param matrix: a transformation :class:`Matrix` from user space to
@@ -3105,6 +3251,7 @@ class Context(Generic[_SomeSurface]):
         Modifies the current transformation matrix (CTM) by setting it equal to
         *matrix*.
         """
+
     def set_miter_limit(self, limit: float) -> None:
         """
         :param limit: miter limit to set
@@ -3130,6 +3277,7 @@ class Context(Generic[_SomeSurface]):
 
             miter limit = 1/math.sin(angle/2)
         """
+
     def set_operator(self, op: Operator) -> None:
         """
         :param op: the compositing operator to set
@@ -3137,6 +3285,7 @@ class Context(Generic[_SomeSurface]):
 
         The default operator is :attr:`cairo.Operator.OVER`.
         """
+
     def set_scaled_font(self, scaled_font: ScaledFont) -> None:
         """
         :param scaled_font: a :class:`ScaledFont`
@@ -3149,6 +3298,7 @@ class Context(Generic[_SomeSurface]):
 
         .. versionadded:: 1.2
         """
+
     def set_source(self, source: Pattern) -> None:
         """
         :param source: a :class:`Pattern` to be used as the source for
@@ -3166,6 +3316,7 @@ class Context(Generic[_SomeSurface]):
         The default source pattern is a solid pattern that is opaque black,
         (that is, it is equivalent to ``set_source_rgb(0.0, 0.0, 0.0)``.
         """
+
     def set_source_rgb(self, red: float, green: float, blue: float) -> None:
         """
         :param red: red component of color
@@ -3183,6 +3334,7 @@ class Context(Generic[_SomeSurface]):
         The default source pattern is opaque black, (that is, it is
         equivalent to ``set_source_rgb(0.0, 0.0, 0.0)``.
         """
+
     def set_source_rgba(
         self, red: float, green: float, blue: float, alpha: float = 1.0
     ) -> None:
@@ -3203,6 +3355,7 @@ class Context(Generic[_SomeSurface]):
         The default source pattern is opaque black, (that is, it is
         equivalent to ``set_source_rgba(0.0, 0.0, 0.0, 1.0)``.
         """
+
     def set_source_surface(
         self, surface: Surface, x: float = 0.0, y: float = 0.0
     ) -> None:
@@ -3228,6 +3381,7 @@ class Context(Generic[_SomeSurface]):
         modified if desired, (eg. to create a repeating pattern with
         :meth:`.Pattern.set_extend`).
         """
+
     def set_tolerance(self, tolerance: float) -> None:
         """
         :param tolerance: the tolerance, in device units (typically pixels)
@@ -3242,6 +3396,7 @@ class Context(Generic[_SomeSurface]):
         precision of its internal arithmetic, and the prescribed *tolerance* is
         restricted to the smallest representable internal value.
         """
+
     def show_glyphs(self, glyphs: Sequence[Glyph]) -> None:
         """
         :param glyphs: glyphs to show as a sequence of :class:`Glyph`
@@ -3250,6 +3405,7 @@ class Context(Generic[_SomeSurface]):
         rendered according to the current font face, font size (font matrix),
         and font options.
         """
+
     def show_page(self) -> None:
         """
         Emits and clears the current page for backends that support multiple
@@ -3258,6 +3414,7 @@ class Context(Generic[_SomeSurface]):
         This is a convenience function that simply calls
         ``ctx.get_target() . show_page()``
         """
+
     def show_text(self, text: str) -> None:
         """
         :param text: text
@@ -3283,6 +3440,7 @@ class Context(Generic[_SomeSurface]):
         serious text-using applications. See :meth:`.show_glyphs` for the
         "real" text display API in cairo.
         """
+
     def show_text_glyphs(
         self,
         utf8: str,
@@ -3318,6 +3476,7 @@ class Context(Generic[_SomeSurface]):
 
         See :class:`TextCluster` for constraints on valid clusters.
         """
+
     def stroke(self) -> None:
         """
         A drawing operator that strokes the current path according to the
@@ -3347,6 +3506,7 @@ class Context(Generic[_SomeSurface]):
         In no case will a cap style of :attr:`cairo.LineCap.BUTT` cause anything
         to be drawn in the case of either degenerate segments or sub-paths.
         """
+
     def stroke_extents(self) -> Tuple[float, float, float, float]:
         """
         :returns: (x1, y1, x2, y2), all float
@@ -3375,6 +3535,7 @@ class Context(Generic[_SomeSurface]):
         See :meth:`.stroke`, :meth:`.set_line_width`, :meth:`.set_line_join`,
         :meth:`.set_line_cap`, :meth:`.set_dash`, and :meth:`.stroke_preserve`.
         """
+
     def stroke_preserve(self) -> None:
         """
         A drawing operator that strokes the current path according to the
@@ -3385,6 +3546,7 @@ class Context(Generic[_SomeSurface]):
         See :meth:`.set_line_width`, :meth:`.set_line_join`,
         :meth:`.set_line_cap`, :meth:`.set_dash`, and :meth:`.stroke_preserve`.
         """
+
     def text_extents(self, text: str) -> TextExtents:
         """
         :param text: text to get extents for
@@ -3402,6 +3564,7 @@ class Context(Generic[_SomeSurface]):
         size of the rectangle, though they will affect the x_advance and
         y_advance values.
         """
+
     def text_path(self, text: str) -> None:
         """
         :param text: text
@@ -3425,6 +3588,7 @@ class Context(Generic[_SomeSurface]):
         text-using applications. See :meth:`Context.glyph_path` for the "real"
         text path API in cairo.
         """
+
     def transform(self, matrix: Matrix) -> None:
         """
         :param matrix: a transformation :class:`Matrix` to be applied to the
@@ -3434,6 +3598,7 @@ class Context(Generic[_SomeSurface]):
         an additional transformation. The new transformation of user space takes
         place after any existing transformation.
         """
+
     def translate(self, tx: float, ty: float) -> None:
         """
         :param tx: amount to translate in the X direction
@@ -3445,6 +3610,7 @@ class Context(Generic[_SomeSurface]):
         to :meth:`.translate`. In other words, the translation of the user-space
         origin takes place after any existing transformation.
         """
+
     def user_to_device(self, x: float, y: float) -> Tuple[float, float]:
         """
         :param x: X value of coordinate
@@ -3457,6 +3623,7 @@ class Context(Generic[_SomeSurface]):
         Transform a coordinate from user space to device space by multiplying
         the given point by the current transformation matrix (CTM).
         """
+
     def user_to_device_distance(self, dx: float, dy: float) -> Tuple[float, float]:
         """
         :param dx: X value of a distance vector
@@ -3513,6 +3680,7 @@ class Gradient(Pattern):
         be useful for reliably making sharp color transitions instead of the
         typical blend.
         """
+
     def add_color_stop_rgba(
         self, offset: float, red: float, green: float, blue: float, alpha: float
     ) -> None:
@@ -3537,6 +3705,7 @@ class Gradient(Pattern):
         be useful for reliably making sharp color transitions instead of the
         typical blend.
         """
+
     def get_color_stops_rgba(self) -> List[Tuple[float, float, float, float, float]]:
         """
         :returns: a list of (offset, red, green, blue, alpha) tuples of float
@@ -3564,6 +3733,7 @@ class LinearGradient(Gradient):
         pattern space is identical to user space, but the relationship between the
         spaces can be changed with :meth:`Pattern.set_matrix`
         """
+
     def get_linear_points(self) -> Tuple[float, float, float, float]:
         """
         :returns: (x0, y0, x1, y1) - a tuple of float
@@ -3712,6 +3882,7 @@ class MeshPattern(Pattern):
 
         .. versionadded:: 1.14
         """
+
     def begin_patch(self) -> None:
         """
         :raises Error:
@@ -3724,6 +3895,7 @@ class MeshPattern(Pattern):
         After defining the patch, :meth:`end_patch` must be called before
         using pattern as a source or mask.
         """
+
     def curve_to(
         self, x1: float, y1: float, x2: float, y2: float, x3: float, y3: float
     ) -> None:
@@ -3746,6 +3918,7 @@ class MeshPattern(Pattern):
 
         After this call the current point will be (x3 , y3 ).
         """
+
     def end_patch(self) -> None:
         """
         :raises Error:
@@ -3756,6 +3929,7 @@ class MeshPattern(Pattern):
         straight line from the current point to the first point of the patch
         as if :meth:`line_to` was used.
         """
+
     def get_control_point(self, patch_num: int, point_num: int) -> Tuple[float, float]:
         """
         :param patch_num: the patch number to return data for
@@ -3772,6 +3946,7 @@ class MeshPattern(Pattern):
         Valid values for ``point_num`` are from 0 to 3 and identify the control
         points as explained in :class:`MeshPattern`.
         """
+
     def get_corner_color_rgba(
         self, patch_num: int, corner_num: int
     ) -> Tuple[float, float, float, float]:
@@ -3790,6 +3965,7 @@ class MeshPattern(Pattern):
         Valid values for ``corner_num`` are from 0 to 3 and identify the
         corners as explained in :class:`MeshPattern`.
         """
+
     def get_patch_count(self) -> int:
         """
         :returns: number of patches
@@ -3800,6 +3976,7 @@ class MeshPattern(Pattern):
         :meth:`end_patch`. For example it will be 0 during the definition of
         the first patch.
         """
+
     def line_to(self, x: float, y: float) -> None:
         """
         :param x: the X coordinate of the end of the new line
@@ -3814,6 +3991,7 @@ class MeshPattern(Pattern):
 
         After this call the current point will be (x , y ).
         """
+
     def move_to(self, x: float, y: float) -> None:
         """
         :param x: the X coordinate of the new position
@@ -3824,6 +4002,7 @@ class MeshPattern(Pattern):
 
         After this call the current point will be (x , y ).
         """
+
     def set_control_point(self, point_num: int, x: float, y: float) -> None:
         """
         :param point_num: the control point to set the position for
@@ -3836,6 +4015,7 @@ class MeshPattern(Pattern):
         Valid values for point_num are from 0 to 3 and identify the control
         points as explained in :class:`MeshPattern`.
         """
+
     def set_corner_color_rgb(
         self, corner_num: int, red: float, green: float, blue: float
     ) -> None:
@@ -3854,6 +4034,7 @@ class MeshPattern(Pattern):
         Valid values for corner_num are from 0 to 3 and identify the corners
         as explained in :class:`MeshPattern`.
         """
+
     def set_corner_color_rgba(
         self, corner_num: int, red: float, green: float, blue: float, alpha: float
     ) -> None:
@@ -3873,6 +4054,7 @@ class MeshPattern(Pattern):
         Valid values for corner_num are from 0 to 3 and identify the corners
         as explained in :class:`MeshPattern`.
         """
+
     def get_path(self, patch_num: int) -> Path:
         """
         :param patch_num: the patch number to return data for
@@ -3912,6 +4094,7 @@ class PDFSurface(Surface):
 
         .. versionadded:: 1.2
         """
+
     def set_custom_metadata(self, name: str, value: Optional[str]) -> None:
         """
         :param name: The name of the custom metadata item to set.
@@ -3930,6 +4113,7 @@ class PDFSurface(Surface):
 
         .. versionadded:: 1.23.0 Only available with cairo 1.17.6+
         """
+
     def set_size(self, width_in_points: float, height_in_points: float) -> None:
         """
         :param width_in_points: new surface width, in points
@@ -3947,6 +4131,7 @@ class PDFSurface(Surface):
 
         .. versionadded:: 1.2
         """
+
     def restrict_to_version(self, version: PDFVersion) -> None:
         """
         :param version: PDF version
@@ -3960,6 +4145,7 @@ class PDFSurface(Surface):
 
         .. versionadded:: 1.12.0
         """
+
     @staticmethod
     def get_versions() -> List[PDFVersion]:
         """
@@ -3970,6 +4156,7 @@ class PDFSurface(Surface):
 
         .. versionadded:: 1.12.0
         """
+
     @staticmethod
     def version_to_string(version: PDFVersion) -> str:
         """
@@ -4008,6 +4195,7 @@ class PSSurface(Surface):
         Note that the size of individual pages of the PostScript output can
         vary. See :meth:`.set_size`.
         """
+
     def dsc_begin_page_setup(self) -> None:
         """
         This method indicates that subsequent calls to
@@ -4022,6 +4210,7 @@ class PSSurface(Surface):
 
         .. versionadded:: 1.2
         """
+
     def dsc_begin_setup(self) -> None:
         """
         This function indicates that subsequent calls to :meth:`.dsc_comment`
@@ -4035,6 +4224,7 @@ class PSSurface(Surface):
 
         .. versionadded:: 1.2
         """
+
     def dsc_comment(self, comment: str) -> None:
         """
         :param comment: a comment string to be emitted into the PostScript output
@@ -4120,12 +4310,14 @@ class PSSurface(Surface):
 
         .. versionadded:: 1.2
         """
+
     def get_eps(self) -> bool:
         """
         :returns: True iff the *PSSurface* will output Encapsulated PostScript.
 
         .. versionadded:: 1.6
         """
+
     @staticmethod
     def level_to_string(level: PSLevel) -> str:
         """
@@ -4162,6 +4354,7 @@ class PSSurface(Surface):
 
         .. versionadded:: 1.6
         """
+
     def set_eps(self, eps: bool) -> None:
         """
         :param eps: True to output EPS format PostScript
@@ -4176,6 +4369,7 @@ class PSSurface(Surface):
 
         .. versionadded:: 1.6
         """
+
     def set_size(self, width_in_points: float, height_in_points: float) -> None:
         """
         :param width_in_points: new surface width, in points (1 point == 1/72.0 inch)
@@ -4192,6 +4386,7 @@ class PSSurface(Surface):
 
         .. versionadded:: 1.2
         """
+
     @staticmethod
     def get_levels() -> List[PSLevel]:
         """
@@ -4220,6 +4415,7 @@ class SVGSurface(Surface):
         :param width_in_points: width of the surface, in points (1 point == 1/72.0 inch)
         :param height_in_points: height of the surface, in points (1 point == 1/72.0 inch)
         """
+
     def restrict_to_version(self, version: SVGVersion) -> None:
         """
         :param version: SVG version
@@ -4233,6 +4429,7 @@ class SVGSurface(Surface):
 
         .. versionadded:: 1.12.0
         """
+
     @staticmethod
     def get_versions() -> List[SVGVersion]:
         """
@@ -4243,6 +4440,7 @@ class SVGSurface(Surface):
 
         .. versionadded:: 1.12.0
         """
+
     @staticmethod
     def version_to_string(version: SVGVersion) -> str:
         """
@@ -4283,6 +4481,7 @@ class RadialGradient(Gradient):
         space is identical to user space, but the relationship between the spaces
         can be changed with :meth:`Pattern.set_matrix`.
         """
+
     def get_radial_circles(self) -> Tuple[float, float, float, float, float, float]:
         """
         :returns: (x0, y0, r0, x1, y1, r1) - a tuple of float
@@ -4339,6 +4538,7 @@ class RasterSourcePattern(Pattern):
 
         .. versionadded:: 1.15
         """
+
     def set_acquire(
         self, acquire: Optional[_AcquireCallback], release: Optional[_ReleaseCallback]
     ) -> None:
@@ -4396,6 +4596,7 @@ class RasterSourcePattern(Pattern):
 
         .. versionadded:: 1.15
         """
+
     def get_acquire(
         self,
     ) -> Tuple[Optional[_AcquireCallback], Optional[_ReleaseCallback]]:
@@ -4453,6 +4654,7 @@ class RecordingSurface(Surface):
 
         .. versionadded:: 1.11.0
         """
+
     def ink_extents(self) -> Tuple[float, float, float, float]:
         """
         * x0: the x-coordinate of the top-left of the ink bounding box
@@ -4467,6 +4669,7 @@ class RecordingSurface(Surface):
 
         .. versionadded:: 1.11.0
         """
+
     def get_extents(self) -> Optional[Rectangle]:
         """
         :returns: a rectangle or :obj:`None` if the surface is unbounded.
@@ -4492,35 +4695,42 @@ class Region:
         Allocates a new empty region object or a region object with the
         containing rectangle(s).
         """
+
     def copy(self) -> "Region":
         """
         :returns: A newly allocated :class:`Region`.
 
         Allocates a new *Region* object copying the area from original.
         """
+
     def get_extents(self) -> RectangleInt:
         """
         :returns: The bounding rectangle of region
         """
+
     def num_rectangles(self) -> int:
         """
         :returns: The number of rectangles contained in region
         """
+
     def get_rectangle(self, nth: int) -> RectangleInt:
         """
         :param nth: a number indicating which rectangle should be returned
         :returns: The *nth* rectangle from the region
         """
+
     def is_empty(self) -> bool:
         """
         :returns: Whether region is empty
         """
+
     def contains_point(self, x: int, y: int) -> bool:
         """
         :param x: The x coordinate of a point
         :param y: The y coordinate of a point
         :returns: Whether (x , y) is contained in the region
         """
+
     def contains_rectangle(self, rectangle: RectangleInt) -> RegionOverlap:
         """
         :param rectangle: a region
@@ -4529,11 +4739,13 @@ class Region:
         Checks whether rectangle is inside, outside or partially contained in
         region
         """
+
     def equal(self, region: "Region") -> bool:
         """
         :param region: a region
         :returns: Whether both regions contained the same coverage
         """
+
     def translate(self, dx: int, dy: int) -> None:
         """
         :param dx: Amount to translate in the x direction
@@ -4541,23 +4753,27 @@ class Region:
 
         Translates region by (dx , dy ).
         """
+
     def intersect(self, other: "Union[Region, RectangleInt]") -> "Region":
         """
         :param other: region or rectangle
         :returns: The intersection of the region and the passed region or
             rectangle
         """
+
     def subtract(self, other: "Union[Region, RectangleInt]") -> "Region":
         """
         :param other: region or rectangle
         :returns: The result of the subtraction of the region and the passed
             region or rectangle
         """
+
     def union(self, other: "Union[Region, RectangleInt]") -> "Region":
         """
         :param other: region or rectangle
         :returns: The union of the region and the passed region or rectangle
         """
+
     def xor(self, other: "Union[Region, RectangleInt]") -> "Region":
         """
         :param other: region or rectangle
@@ -4577,24 +4793,28 @@ class ScriptDevice(Device):
         Creates a output device for emitting the script, used when creating the
         individual surfaces.
         """
+
     def set_mode(self, mode: ScriptMode) -> None:
         """
         :param mode: the new mode
 
         Change the output mode of the script
         """
+
     def get_mode(self) -> ScriptMode:
         """
         :returns: the current output mode of the script
 
         Queries the script for its current output mode.
         """
+
     def write_comment(self, comment: str) -> None:
         """
         :param comment: the string to emit
 
         Emit a string verbatim into the script.
         """
+
     def from_recording_surface(self, recording_surface: RecordingSurface) -> None:
         """
         :param recording_surface:
@@ -4625,6 +4845,7 @@ class ScriptSurface(Surface):
 
         Create a new surface that will emit its rendering through ``script``.
         """
+
     @classmethod
     def create_for_target(
         cls, script: ScriptDevice, target: Surface
@@ -4691,6 +4912,7 @@ class SolidPattern(Pattern):
         color components are floating point numbers in the range 0 to 1. If the
         values passed in are outside that range, they will be clamped.
         """
+
     def get_rgba(self) -> Tuple[float, float, float, float]:
         """
         :returns: (red, green, blue, alpha) a tuple of float
@@ -4730,6 +4952,7 @@ class TeeSurface(Surface):
 
         .. versionadded:: 1.14
         """
+
     def remove(self, target: Surface) -> None:
         """
         :param target:
@@ -4739,6 +4962,7 @@ class TeeSurface(Surface):
 
         .. versionadded:: 1.14
         """
+
     def index(self, index: int) -> Surface:
         """
         :param index:
@@ -4777,18 +5001,21 @@ class ToyFontFace(FontFace):
         The :meth:`Context.select_font_face` method uses this to create font
         faces. See that function for limitations of toy font faces.
         """
+
     def get_family(self) -> str:
         """
         :returns: the family name of a toy font
 
         .. versionadded:: 1.8.4
         """
+
     def get_slant(self) -> FontSlant:
         """
         :returns: the font slant value
 
         .. versionadded:: 1.8.4
         """
+
     def get_weight(self) -> FontWeight:
         """
         :returns: the font weight value
@@ -4819,6 +5046,7 @@ class XCBSurface(Surface):
 
         .. note:: This type isn't implemented. Please file a bug if you need it.
         """
+
     def set_size(self, width: int, height: int) -> None:
         """
         :param width: The width of the surface
@@ -4855,12 +5083,14 @@ class XlibSurface(Surface):
 
         .. versionadded:: 1.2
         """
+
     def get_height(self) -> int:
         """
         :returns: the height of the X Drawable underlying the surface in pixels.
 
         .. versionadded:: 1.2
         """
+
     def get_width(self) -> int:
         """
         :returns: the width of the X Drawable underlying the surface in pixels.
