@@ -503,7 +503,7 @@ class ShapesRenderer(Generic[CairoSomeSurface]):
         max_percent_width = 0.0
         for result in shape["result"]:
             layout.set_text(result["key"], -1)
-            (label_width, _) = layout.get_pixel_size()
+            label_width, _ = layout.get_pixel_size()
             if label_width > max_label_width:
                 max_label_width = label_width
             if shape["num_responders"] > 0:
@@ -517,7 +517,7 @@ class ShapesRenderer(Generic[CairoSomeSurface]):
             else:
                 result["percent"] = "0%"
             layout.set_text(result["percent"], -1)
-            (percent_width, _) = layout.get_pixel_size()
+            percent_width, _ = layout.get_pixel_size()
             if percent_width > max_percent_width:
                 max_percent_width = percent_width
 

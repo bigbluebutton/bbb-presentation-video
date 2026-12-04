@@ -23,6 +23,7 @@ in "12 point font"), rather than pixels.
 class Context(GObject.Object):
     def get_base_dir(self) -> Direction:
         """Retrieves the base direction for the context."""
+
     def get_metrics(
         self, desc: FontDescription, language: Optional[Language]
     ) -> FontMetrics:
@@ -38,6 +39,7 @@ class Context(GObject.Object):
         the returned fonts would be a composite of the metrics for the fonts loaded
         for the individual families.
         """
+
     def set_base_dir(self, direction: Direction) -> None:
         """Sets the base direction for the context.
 
@@ -48,6 +50,7 @@ class Context(GObject.Object):
         :const:`Pango.Direction.WEAK_RTL` is used only for paragraphs that do not
         contain any strong characters themselves.
         """
+
     def set_round_glyph_positions(self, round_positions: bool) -> None:
         """Sets whether font rendering with this context should
         round glyph positions and widths to integral positions,
@@ -68,6 +71,7 @@ class Layout(GObject.Object):
         """Create a new :class:`Pango.Layout` object with attributes initialized to
         default values for a particular :class:`Pango.Context`.
         """
+
     def context_changed(self) -> None:
         """Forces recomputation of any state in the :class:`Pango.Layout` that
         might depend on the layout's context.
@@ -75,28 +79,36 @@ class Layout(GObject.Object):
         This function should be called if you make changes to the context
         subsequent to creating the layout.
         """
+
     def get_alignment(self) -> Alignment:
         """Gets the alignment for the layout: how partial lines are positioned within
         the horizontal space available.
         """
+
     def get_auto_dir(self) -> bool:
         """Gets whether to calculate the base direction for the layout according to its
         contents.
         """
+
     def get_baseline(self) -> int:
         """Gets the Y position of baseline of the first line in `self`"""
+
     def get_context(self) -> Context:
         """Retrieves the :class:`Pango.Context` used for this layout."""
+
     def get_extents(self) -> Tuple[Rectangle, Rectangle]: ...
     def get_font_description(self) -> FontDescription:
         """Gets the font description for the layout, if any.
 
         Since: 1.8
         """
+
     def get_iter(self) -> LayoutIter:
         """Returns an iterator to iterate over the visual extents of the layout."""
+
     def get_line_count(self) -> int:
         """Retrieves the count of lines for `self`."""
+
     def get_lines_readonly(self) -> list[LayoutLine]:
         """Returns the lines of the @layout as a list.
 
@@ -113,23 +125,28 @@ class Layout(GObject.Object):
             change to the layout's text or properties. No changes should be made to
             the lines.
         """
+
     def get_pixel_size(self) -> Tuple[int, int]: ...
     def get_size(self) -> Tuple[int, int]:
         """Determines the logical width and height of a :class:`Pango.Layout` in Pango units.
 
         This is simply a convenience function around :meth:`Pango.Layout.get_extents()`.
         """
+
     def get_spacing(self) -> int: ...
     def get_width(self) -> int:
         """Gets the width to which the lines of the :class:`Pango.Layout` should wrap."""
+
     def set_alignment(self, alignment: Alignment) -> None:
         """Sets the alignment for the layout: how partial lines are
         positioned within the horizontal space available.
 
         The default alignment is :const:`Pango.Alignment.LEFT`.
         """
+
     def set_attributes(self, attrs: AttrList) -> None:
         """Sets the text attributes for a layout object."""
+
     def set_auto_dir(self, auto_dir: bool) -> None:
         """Sets whether to calculate the base direction
         for the layout according to its contents.
@@ -150,6 +167,7 @@ class Layout(GObject.Object):
 
         Since: 1.4
         """
+
     def set_ellipsize(self, ellipsize: EllipsizeMode) -> None: ...
     def set_font_description(self, desc: FontDescription) -> None:
         """Sets the default font description for the layout.
@@ -157,6 +175,7 @@ class Layout(GObject.Object):
         If no font description is set on the layout, the
         font description from the layout's context is used.
         """
+
     def set_height(self, height: int) -> None: ...
     def set_justify(self, justify: bool) -> None: ...
     def set_line_spacing(self, factor: float) -> None: ...
@@ -181,6 +200,7 @@ class Layout(GObject.Object):
             The text will also be truncated on encountering a nul-termination
             even when `length` is positive.
         """
+
     def set_width(self, width: int) -> None:
         """Sets the width to which the lines of the :class:`Pango.Layout` should wrap or
         ellipsized.
@@ -191,6 +211,7 @@ class Layout(GObject.Object):
             the desired width in Pango units, or -1 to indicate that no
             wrapping or ellipsization should be performed.
         """
+
     def set_wrap(self, wrap: WrapMode) -> None:
         """Sets the wrap mode.
 
@@ -219,6 +240,7 @@ class AttrList:
 
     def __init__(self) -> None:
         """Create a new empty attribute list."""
+
     def insert(self, attr: Attribute) -> None:
         """Insert the given attribute into the `PangoAttrList`.
 
@@ -237,6 +259,7 @@ class FontDescription:
 
     def __init__(self) -> None:
         """Creates a new font description structure with all fields unset."""
+
     @staticmethod
     def from_string(description: str) -> FontDescription:
         """Creates a new font description from a string representation.
@@ -289,6 +312,7 @@ class FontDescription:
         A typical example:
             Cantarell Italic Light 15 @‍wght=200 #‍tnum=1
         """
+
     def get_size(self) -> int:
         """Gets the size field of a font description.
 
@@ -303,9 +327,11 @@ class FontDescription:
             Use :meth:`Pango.FontDescription.get_set_fields` to find out
             if the field was explicitly set or not.
         """
+
     def get_size_is_absolute(self) -> bool: ...
     def get_weight(self) -> int:
         """Gets the weight field of a font description."""
+
     def set_absolute_size(self, size: float) -> None: ...
     def set_family(self, family: str) -> None:
         """Sets the family name field of a font description.
@@ -316,6 +342,7 @@ class FontDescription:
         :class:`Pango.FontDescription`, it is also possible to use a comma
         separated list of family names for this field.
         """
+
     def set_size(self, size: int) -> None:
         """Sets the size field of a font description in fractional points.
 
@@ -332,6 +359,7 @@ class FontDescription:
             Use :meth:`Pango.FontDescription.set_absolute_size` if you need
             a particular size in device units.
         """
+
     def set_weight(self, weight: Weight | int) -> None:
         """Sets the weight field of a font description.
 
@@ -358,6 +386,7 @@ class LayoutIter:
         same width/height but not at the same x/y as the extents returned from
         :method:`Pango.LayoutLine.get_extents`.
         """
+
     def get_line_readonly(self) -> LayoutLine:
         """Gets the current line for read-only access.
 
@@ -365,6 +394,7 @@ class LayoutIter:
         user is not expected to modify the contents of the line (glyphs, glyph widths,
         etc.).
         """
+
     def next_line(self) -> bool:
         """Moves `self` forward to the start of the next line.
 
@@ -386,6 +416,7 @@ class LayoutLine:
         :returns:
             A tuple containing `ink_rect` and `logical_rect`
         """
+
     def get_height(self) -> int: ...
 
 class Rectangle:

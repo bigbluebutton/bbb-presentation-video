@@ -21,14 +21,18 @@ jobs:
 
     strategy:
       matrix:
-        python-version: [ "3.10" ]
         include:
-          - python-version: "3.10"
+          - ubuntu-version: "22.04"
+            python-version: "3.10"
             ubuntu-codename: "jammy"
+
+          - ubuntu-version: "24.04"
+            python-version: "3.12"
+            ubuntu-codename: "noble"
     steps:
 
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install system dependencies
         run: |
@@ -36,26 +40,40 @@ jobs:
           DEBIAN_FRONTEND=noninteractive sudo apt-get install build-essential libgirepository1.0-dev gir1.2-glib-2.0 gir1.2-poppler-0.18 gir1.2-gtk-3.0 gir1.2-gdkpixbuf-2.0 gir1.2-pango-1.0 libcairo2-dev
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
-          cache: pip
-          cache-dependency-path: |
-            setup.cfg
-            requirements-dev.txt
-            constraints-*.txt
+
+      - name: Save date for cache key
+        id: cache-date
+        outputs: cache-date
+        run: |
+          echo "cache-date=$(date -u +%GW%V)" >> "${GITHUB_OUTPUT}"
+
+      - name: Cache python packages (pip)
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/pip
+          key: pip-ubuntu-${{ matrix.ubuntu-version }}-${{ hashFiles('setup.cfg', 'requirements-dev.txt', 'constraints-*.txt') }}-${{ steps.cache-date.outputs.cache-date }}
+          restore-keys: |
+            pip-ubuntu-${{ matrix.ubuntu-version }}-${{ hashFiles('setup.cfg', 'requirements-dev.txt', 'constraints-*.txt') }}-
+            pip-ubuntu-${{ matrix.ubuntu-version }}-
 
       - name: Install package and dependencies
+        env:
+          PIP_CONSTRAINT: constraints-ubuntu-${{ matrix.ubuntu-codename }}.txt
+          PIP_UPGRADE: 1
+          PIP_UPGRADE_STRATEGY: eager
         run: |
-          pip install -r requirements-dev.txt -c constraints-ubuntu-${{ matrix.ubuntu-codename }}.txt
-          pip install -e . -c constraints-ubuntu-${{ matrix.ubuntu-codename }}.txt
+          pip install -r requirements-dev.txt
+          pip install -e .
 
       - name: Check formatting with black
-        if: ${{ matrix.python-version == '3.10' }}
+        if: ${{ matrix.ubuntu-version == '24.04' }}
         run: black --check .
 
       - name: Check types with mypy
-        if: ${{ success() || failure() && matrix.python-version == '3.10' }}
+        if: ${{ success() || failure() && matrix.ubuntu-version == '24.04' }}
         run: mypy --junit-xml junit/mypy.xml
 
       - name: Test with pytest
@@ -64,7 +82,7 @@ jobs:
 
       - name: Upload test results
         if: ${{ success() || failure() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: junit
           path: junit/
