@@ -46,9 +46,13 @@ jobs:
             constraints-*.txt
 
       - name: Install package and dependencies
+        env:
+          PIP_CONSTRAINT: constraints-ubuntu-${{ matrix.ubuntu-codename }}.txt
+          PIP_UPGRADE: 1
+          PIP_UPGRADE_STRATEGY: eager
         run: |
-          pip install -r requirements-dev.txt -c constraints-ubuntu-${{ matrix.ubuntu-codename }}.txt
-          pip install -e . -c constraints-ubuntu-${{ matrix.ubuntu-codename }}.txt
+          pip install -r requirements-dev.txt
+          pip install -e .
 
       - name: Check formatting with black
         if: ${{ matrix.python-version == '3.10' }}
